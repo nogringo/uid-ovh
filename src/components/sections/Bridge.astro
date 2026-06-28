@@ -1,0 +1,65 @@
+---
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+import { config } from '../../lib/config';
+import Icon from '../Icon.astro';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const domain = config.aliasDomain;
+
+const lanes = [
+  { icon: 'arrow-right', tone: 'out', title: t('bridge.outbound.title'), body: t('bridge.outbound.body', { domain }) },
+  { icon: 'arrow-left', tone: 'in', title: t('bridge.inbound.title'), body: t('bridge.inbound.body', { domain }) },
+  { icon: 'check', tone: 'nip', title: t('bridge.nip05.title'), body: t('bridge.nip05.body', { domain }) },
+] as const;
+---
+<section id="bridge" class="section bridge">
+  <div class="shell">
+    <h2 class="bridge-title">{t('bridge.title')}</h2>
+    <p class="bridge-sub">{t('bridge.subtitle')}</p>
+    <div class="bridge-grid">
+      {
+        lanes.map((l) => (
+          <article class={`bridge-lane card lane-${l.tone}`}>
+            <span class="lane-glyph"><Icon name={l.icon} size={24} /></span>
+            <h3 class="lane-title">{l.title}</h3>
+            <p class="lane-body">{l.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .bridge-title { font-size: clamp(1.8rem, 4.5vw, 2.6rem); }
+  .bridge-sub { margin-top: 0.75rem; max-width: 50ch; color: var(--color-ink-soft); }
+  .bridge-grid {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+  .bridge-lane { padding: 1.5rem; }
+  .lane-glyph {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.4rem;
+    border: var(--border-ink);
+    border-radius: 12px;
+    box-shadow: var(--shadow-hard-sm);
+  }
+  .lane-out .lane-glyph { background: var(--color-cyan); }
+  .lane-in .lane-glyph { background: var(--color-lime); }
+  .lane-nip .lane-glyph { background: var(--color-sun); }
+  .lane-title { margin-top: 1rem; font-size: 1.2rem; }
+  .lane-body { margin-top: 0.5rem; color: var(--color-ink-soft); font-size: 0.98rem; }
+  @media (max-width: 820px) {
+    .bridge-grid { grid-template-columns: 1fr; }
+  }
+</style>

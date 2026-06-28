@@ -1,0 +1,47 @@
+name: Build & publish dist
+
+# Builds the static site and publishes the contents of dist/ to the `built`
+# branch (orphan, force-pushed: it contains ONLY the built files at its root).
+# The VPS clones that single branch and Caddy serves it. See DEPLOY.md.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write # needed to push the `built` branch
+
+concurrency:
+  group: publish-dist
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    # PUBLIC_* are inlined into the static build by Vite. They are not secrets
+    # (they ship in the bundle), so they live here. Empty base URL = same-origin:
+    # uid.ovh serves the site and reverse-proxies /aliases to nmail-api.
+    env:
+      PUBLIC_API_MODE: live
+      PUBLIC_API_BASE_URL: ''
+      PUBLIC_ALIAS_DOMAIN: uid.ovh
+      PUBLIC_FREE_MAX_ALIASES: '2'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Publish dist/ to the `built` branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: built
+          force_orphan: true # keep `built` a single throwaway commit

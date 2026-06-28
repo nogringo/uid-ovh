@@ -1,0 +1,56 @@
+---
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+import Icon from '../Icon.astro';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const features = [
+  { icon: 'key', title: t('feature.keys.title'), body: t('feature.keys.body') },
+  { icon: 'at', title: t('feature.alias.title'), body: t('feature.alias.body') },
+  { icon: 'mail', title: t('feature.real.title'), body: t('feature.real.body') },
+] as const;
+---
+<section class="section features">
+  <div class="shell">
+    <h2 class="features-title">{t('features.title')}</h2>
+    <div class="features-grid">
+      {
+        features.map((f) => (
+          <article class="feature card">
+            <span class="feature-icon"><Icon name={f.icon} size={24} /></span>
+            <h3 class="feature-h">{f.title}</h3>
+            <p class="feature-body">{f.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .features-title { font-size: clamp(1.8rem, 4.5vw, 2.6rem); margin-bottom: 2rem; }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+  .feature { padding: 1.5rem; }
+  .feature-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    font-size: 1.4rem;
+    border: var(--border-ink);
+    border-radius: 12px;
+    background: var(--color-paper);
+    box-shadow: var(--shadow-hard-sm);
+  }
+  .feature-h { margin-top: 1rem; font-size: 1.2rem; }
+  .feature-body { margin-top: 0.5rem; color: var(--color-ink-soft); font-size: 0.98rem; }
+  @media (max-width: 820px) {
+    .features-grid { grid-template-columns: 1fr; }
+  }
+</style>

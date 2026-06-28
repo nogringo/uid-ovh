@@ -1,0 +1,145 @@
+---
+import { getLangFromUrl, localizePath, useTranslations } from '../../i18n/utils';
+import { config } from '../../lib/config';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const p = (path: string) => localizePath(path, lang);
+const domain = config.aliasDomain;
+---
+<section class="hero">
+  <div class="shell hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="eyebrow-dot"></span>{t('hero.eyebrow')}</span>
+      <h1 class="hero-title">{t('hero.title')}</h1>
+      <p class="hero-sub">{t('hero.subtitle', { domain })}</p>
+      <div class="hero-cta">
+        <a href={p('/dashboard')} class="btn btn-brand">{t('hero.ctaPrimary')}</a>
+        <a href="#how" class="btn">{t('hero.ctaSecondary')}</a>
+      </div>
+      <p class="hero-note">{t('hero.note')}</p>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="bridge-card">
+        <span class="node node-key">{t('hero.bridgeKey')}</span>
+        <span class="bridge-span">
+          <span class="bridge-dot"></span>
+          <span class="bridge-line"></span>
+          <span class="bridge-glyph">⇄</span>
+          <span class="bridge-line"></span>
+          <span class="bridge-dot"></span>
+        </span>
+        <span class="node node-mail">{t('hero.bridgeMail')}</span>
+        <code class="bridge-addr">you<span class="at">@</span>{domain}</code>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { padding-block: clamp(3rem, 7vw, 5.5rem); }
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  .eyebrow-dot {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 999px;
+    background: var(--color-coral);
+    border: 2px solid var(--color-ink);
+  }
+  .hero-title {
+    margin-top: 1rem;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+  }
+  .hero-sub {
+    margin-top: 1.25rem;
+    max-width: 38ch;
+    font-size: 1.15rem;
+    color: var(--color-ink-soft);
+  }
+  .hero-cta {
+    margin-top: 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+  .hero-note {
+    margin-top: 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--color-ink-soft);
+  }
+
+  /* Bridge illustration */
+  .hero-art { display: flex; justify-content: center; }
+  .bridge-card {
+    width: 100%;
+    max-width: 22rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 2rem 1.5rem;
+    background: var(--color-cloud);
+    border: var(--border-ink);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-hard-lg);
+    transform: rotate(-1.5deg);
+  }
+  .node {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.5rem 0.9rem;
+    border: var(--border-ink);
+    border-radius: 10px;
+    box-shadow: var(--shadow-hard-sm);
+  }
+  .node-key { background: var(--color-lime); }
+  .node-mail { background: var(--color-cyan); }
+  .bridge-span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+  }
+  .bridge-line {
+    width: 2.5px;
+    height: 1rem;
+    background: var(--color-ink);
+  }
+  .bridge-dot {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 999px;
+    background: var(--color-brand);
+    border: 2px solid var(--color-ink);
+  }
+  .bridge-glyph {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: var(--color-brand-deep);
+  }
+  .bridge-addr {
+    margin-top: 0.5rem;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 0.4rem 0.7rem;
+    background: var(--color-paper);
+    border: var(--border-ink);
+    border-radius: 8px;
+  }
+  .bridge-addr .at { color: var(--color-brand-deep); }
+
+  @media (max-width: 820px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-art { order: -1; }
+  }
+</style>

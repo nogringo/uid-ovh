@@ -1,0 +1,7 @@
+{
+  // Tailwind v4 at-rules (@theme, @apply, @utility, @variant…) are valid but the
+  // built-in CSS language service doesn't know them. Silence the false positives.
+  "css.lint.unknownAtRules": "ignore",
+  "scss.lint.unknownAtRules": "ignore",
+  "less.lint.unknownAtRules": "ignore"
+}

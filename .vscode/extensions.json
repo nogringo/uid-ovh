@@ -1,0 +1,5 @@
+{
+  // Tailwind CSS IntelliSense understands v4 at-rules natively (autocomplete +
+  // no @theme/@apply warnings) and Astro adds .astro language support.
+  "recommendations": ["bradlc.vscode-tailwindcss", "astro-build.astro-vscode"]
+}

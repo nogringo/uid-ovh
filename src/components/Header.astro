@@ -1,0 +1,134 @@
+---
+import BridgeMark from './BridgeMark.astro';
+import LangSwitcher from './LangSwitcher.astro';
+import { getLangFromUrl, localizePath, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const p = (path: string) => localizePath(path, lang);
+
+const navLinks = [
+  { href: `${p('/')}#how`, label: t('nav.howItWorks') },
+  { href: `${p('/')}#bridge`, label: t('nav.bridge') },
+];
+---
+<header class="hdr">
+  <div class="shell hdr-inner">
+    <a href={p('/')} class="brand" aria-label="uid.ovh home">
+      <BridgeMark size={32} />
+      <span class="brand-name">uid<span class="brand-dot">.ovh</span></span>
+    </a>
+
+    <details class="menu">
+      <summary class="menu-btn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </summary>
+      <nav class="nav" aria-label="Main">
+        {navLinks.map((l) => <a href={l.href} class="nav-link">{l.label}</a>)}
+        <LangSwitcher />
+        <a href={p('/dashboard')} class="btn btn-brand nav-cta">{t('nav.dashboard')}</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+  .hdr {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    border-bottom: 2.5px solid var(--color-ink);
+    background: color-mix(in srgb, var(--color-paper) 86%, transparent);
+    backdrop-filter: blur(8px);
+  }
+  .hdr-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 4.25rem;
+    gap: 1rem;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+  }
+  .brand-dot {
+    color: var(--color-brand-deep);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .nav-link {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 1rem;
+  }
+  .nav-link:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--color-coral);
+  }
+  .nav-cta {
+    padding: 0.6rem 1.1rem;
+    font-size: 0.95rem;
+  }
+
+  /* Menu is a plain nav on desktop; a CSS-only disclosure on mobile. */
+  .menu-btn {
+    display: none;
+  }
+  .menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  @media (max-width: 800px) {
+    .menu {
+      position: static;
+    }
+    .menu-btn {
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      width: 44px;
+      height: 40px;
+      padding: 0 9px;
+      border: 2.5px solid var(--color-ink);
+      border-radius: 10px;
+      background: var(--color-cloud);
+      box-shadow: var(--shadow-hard-sm);
+      cursor: pointer;
+      list-style: none;
+    }
+    .menu-btn span {
+      height: 2.5px;
+      background: var(--color-ink);
+      border-radius: 2px;
+    }
+    .nav {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 1rem;
+      padding: 1.25rem;
+      border-bottom: 2.5px solid var(--color-ink);
+      background: var(--color-paper);
+    }
+    .nav-cta {
+      text-align: center;
+    }
+  }
+</style>

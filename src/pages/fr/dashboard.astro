@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import Dashboard from '../../components/react/Dashboard';
+import { getLangFromUrl, localizePath, useTranslations } from '../../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const p = (path: string) => localizePath(path, lang);
+---
+<Base title={t('meta.dash.title')} description={t('meta.dash.desc')} noindex>
+  <section class="section dash-page">
+    <div class="shell">
+      <a href={p('/')} class="dash-back">← {t('dash.back')}</a>
+      <Dashboard client:only="react" lang={lang} />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .dash-page { padding-block: clamp(2rem, 5vw, 3.5rem); }
+  .dash-back {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--color-ink-soft);
+  }
+  .dash-back:hover { color: var(--color-brand-deep); }
+</style>

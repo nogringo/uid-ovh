@@ -1,0 +1,97 @@
+---
+import BridgeMark from './BridgeMark.astro';
+import { getLangFromUrl, localizePath, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const p = (path: string) => localizePath(path, lang);
+const year = 2026;
+---
+<footer class="ftr">
+  <div class="shell ftr-inner">
+    <div class="ftr-brand">
+      <a href={p('/')} class="brand" aria-label="uid.ovh home">
+        <BridgeMark size={28} />
+        <span>uid<span class="dot">.ovh</span></span>
+      </a>
+      <p class="tagline">{t('footer.tagline')}</p>
+    </div>
+
+    <nav class="ftr-col" aria-label={t('footer.resources')}>
+      <h2 class="ftr-h">{t('footer.resources')}</h2>
+      <a href={p('/dashboard')}>{t('nav.dashboard')}</a>
+      <a href="https://github.com/nostr-protocol/nips/blob/master/05.md" rel="noopener" target="_blank">NIP-05</a>
+      <a href="https://njump.me/" rel="noopener" target="_blank">Nostr</a>
+    </nav>
+  </div>
+  <div class="shell ftr-base">
+    <span>© {year} uid.ovh · {t('footer.rights')}</span>
+  </div>
+</footer>
+
+<style>
+  .ftr {
+    margin-top: 4rem;
+    border-top: 2.5px solid var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .ftr-inner {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 2rem;
+    padding-block: 3rem 2rem;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: var(--color-paper);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.25rem;
+  }
+  .dot {
+    color: var(--color-lime);
+  }
+  .tagline {
+    margin-top: 0.75rem;
+    max-width: 26ch;
+    color: color-mix(in srgb, var(--color-paper) 75%, transparent);
+  }
+  .ftr-h {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-lime);
+    margin-bottom: 0.9rem;
+  }
+  .ftr-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .ftr-col a {
+    text-decoration: none;
+    color: color-mix(in srgb, var(--color-paper) 85%, transparent);
+  }
+  .ftr-col a:hover {
+    color: var(--color-paper);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .ftr-base {
+    padding-block: 1.25rem;
+    border-top: 1px solid color-mix(in srgb, var(--color-paper) 18%, transparent);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: color-mix(in srgb, var(--color-paper) 65%, transparent);
+  }
+  @media (max-width: 600px) {
+    .ftr-inner {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

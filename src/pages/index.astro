@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/sections/Hero.astro';
+import HowItWorks from '../components/sections/HowItWorks.astro';
+import Bridge from '../components/sections/Bridge.astro';
+import Features from '../components/sections/Features.astro';
+import Cta from '../components/sections/Cta.astro';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+<Base title={t('meta.home.title')} description={t('meta.home.desc')}>
+  <Hero />
+  <HowItWorks />
+  <Bridge />
+  <Features />
+  <Cta />
+</Base>

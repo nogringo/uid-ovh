@@ -1,0 +1,58 @@
+---
+import { getLangFromUrl, unlocalizePath, type Lang } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const basePath = unlocalizePath(Astro.url.pathname);
+
+function href(target: Lang): string {
+  const clean = basePath === '/' ? '' : basePath;
+  return target === 'en' ? basePath || '/' : `/fr${clean}` || '/fr';
+}
+const order: Lang[] = ['en', 'fr'];
+---
+<div class="lang" role="group" aria-label="Language">
+  {
+    order.map((code, i) => (
+      <>
+        {i > 0 && <span class="sep" aria-hidden="true">/</span>}
+        <a
+          href={href(code)}
+          class:list={['lang-link', { active: code === lang }]}
+          aria-current={code === lang ? 'true' : undefined}
+          lang={code}
+        >
+          {code.toUpperCase()}
+        </a>
+      </>
+    ))
+  }
+</div>
+
+<style>
+  .lang {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .lang-link {
+    text-decoration: none;
+    opacity: 0.5;
+    padding: 0.15rem 0.1rem;
+  }
+  .lang-link.active {
+    opacity: 1;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--color-brand);
+  }
+  .lang-link:hover {
+    opacity: 1;
+  }
+  .sep {
+    opacity: 0.3;
+  }
+</style>
