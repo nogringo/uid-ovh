@@ -114,7 +114,7 @@ export const ui = {
       'Public aliases resolve through NIP-05 and can receive mail. Private ones stay hidden.',
     'alias.count': 'You have {used} alias.',
     'alias.countPlural': 'You have {used} aliases.',
-    'alias.freeHint': 'Free plan: up to {max} aliases.',
+    'alias.freeHint': 'Free plan: up to {max} aliases. Premium: unlimited.',
     'alias.localHint': 'Letters, digits, dots and dashes. 6 to 47 characters.',
 
     // Status / errors
@@ -248,7 +248,7 @@ export const ui = {
       'Les alias publics résolvent en NIP-05 et reçoivent du courrier. Les privés restent cachés.',
     'alias.count': 'Vous avez {used} alias.',
     'alias.countPlural': 'Vous avez {used} alias.',
-    'alias.freeHint': 'Offre gratuite : jusqu’à {max} alias.',
+    'alias.freeHint': 'Offre gratuite : jusqu’à {max} alias. Premium : illimité.',
     'alias.localHint': 'Lettres, chiffres, points et tirets. 6 à 47 caractères.',
 
     'status.loading': 'Chargement…',

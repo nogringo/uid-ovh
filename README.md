@@ -25,7 +25,7 @@ backend (localStorage); set `live` to use the real `nmail-api`.
 | `PUBLIC_API_MODE` | `mock` or `live` |
 | `PUBLIC_API_BASE_URL` | `nmail-api` base URL; empty = same-origin |
 | `PUBLIC_ALIAS_DOMAIN` | alias domain (`uid.ovh`) |
-| `PUBLIC_FREE_MAX_ALIASES` | free-plan cap shown in the UI |
+| `PUBLIC_FREE_MAX_ALIASES` | free-plan cap shown in the UI (default: 10; premium is unlimited server-side) |
 
 ## Backend
 

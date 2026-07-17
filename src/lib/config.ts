@@ -15,7 +15,7 @@ export const config = {
   aliasDomain: env.PUBLIC_ALIAS_DOMAIN ?? 'uid.ovh',
 
   // Informational free-plan cap shown in the UI; the real limit is server-side.
-  freeMaxAliases: Number(env.PUBLIC_FREE_MAX_ALIASES ?? 2),
+  freeMaxAliases: Number(env.PUBLIC_FREE_MAX_ALIASES ?? 10),
 };
 
 /** Absolute origin used to build NIP-98 `u` URLs (apiBase, else this origin). */
