@@ -55,4 +55,4 @@ Automate with a cron/systemd timer or a webhook.
 `PUBLIC_*` (public, inlined at build) are set in
 [deploy.yml](.github/workflows/deploy.yml): `PUBLIC_API_MODE=live`,
 `PUBLIC_API_BASE_URL=` (empty, same-origin), `PUBLIC_ALIAS_DOMAIN=uid.ovh`,
-`PUBLIC_FREE_MAX_ALIASES=2`.
+`PUBLIC_FREE_MAX_ALIASES=10`.
